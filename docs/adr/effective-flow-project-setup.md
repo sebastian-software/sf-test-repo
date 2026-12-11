@@ -25,3 +25,7 @@ Dieses öffentliche Testrepository dient dem begrenzten Issue-Buddy-Probelauf. D
 | delivery.baseBranch | origin/main |
 | delivery.branchPrefix | effective-flow |
 | worktree.enabled | false |
+| mergeGate.completion | report |
+| mergeGate.conflictResolution | off |
+| mergeGate.bots | fastner |
+| mergeGate.bots.fastner.check | fixture/reviewer-971 |
