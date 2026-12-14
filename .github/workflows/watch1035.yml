@@ -1,0 +1,12 @@
+name: watch1035
+on:
+  pull_request:
+jobs:
+  opt-a:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 60
+  opt-b:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 1200
