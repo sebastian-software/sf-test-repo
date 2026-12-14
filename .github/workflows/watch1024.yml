@@ -1,0 +1,16 @@
+name: watch1024
+on:
+  pull_request:
+jobs:
+  req:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 240
+  opt-early:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 60
+  opt-late:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 540
