@@ -1,6 +1,9 @@
 name: slow-check
 on:
   pull_request:
+    paths-ignore:
+      - ".github/workflows/**"
+      - "docs/**"
 jobs:
   slow:
     runs-on: ubuntu-latest
