@@ -1,6 +1,6 @@
 # Thin end-to-end greeting slice
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow foundation
 **Recommended workflow:** Feature (`effective-flow build`)
 **Base branch:** origin/fixture/foundation-acceptance-base
@@ -207,3 +207,39 @@ with the name printed unchanged, writes nothing to standard error and exits with
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- **Requirement:** `node greet.js <name>` prints exactly `Hello, <name>!` plus one newline to
+  standard output and exits with status 0 (GREET-001), as the first thin end-to-end slice (WP1).
+- **Architecture decisions:** as planned — plain Node.js 26, ES modules, no dependencies, tests on
+  `node:test` starting `greet.js` as a child process with the running Node.js binary. No new
+  decision was taken during the build.
+- **Affected files:** `package.json`, `.nvmrc`, `greet.js`, `test/greet.test.js` (new);
+  `README.md` (usage section, from the documentation sync).
+- **Implementation details:** `greet.js` writes the greeting for `process.argv[2]` once with
+  `process.stdout.write` and never calls `process.exit`. The test helper runs `spawnSync` with a
+  10 s timeout and fails on a spawn error before asserting standard output, standard error and the
+  exit status. Usage errors stay out of this slice (WP2).
+- **Test results:** in the Node.js 26 runner `node --version` printed `v26.14.0`; the full
+  `npm test` run passed 2 of 2 tests with exit status 0. After the review corrections the affected
+  test file was re-run targeted: 2 of 2 passed, exit status 0. No lint, format, typecheck or build
+  check is configured.
+- **Documentation sync:** `README.md` updated; in-code documentation, technical documentation,
+  `AGENTS.md`, glossary and architecture overview no impact; the system-state entry and the
+  capability spec are updated by the requirement delta at archival.
+- **Pending post-merge criteria:** none.
+- **Review result:** two notes, both fixed in one incorporation pass and verified by a scoped
+  re-check; no open findings.
+
+## Review findings
+
+**Date:** 2026-12-15
+**Reviewer:** effective-flow-nodejs-reviewer
+
+### Summary
+
+| Status | Count |
+|---|---:|
+| Fixed | 2 |
+| Open / Not implemented | 0 |
