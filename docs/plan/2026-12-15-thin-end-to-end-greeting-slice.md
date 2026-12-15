@@ -11,19 +11,20 @@
   output, nothing on standard error, exit code 0: the first runnable, tested slice of greet, work
   package WP1 of the [concept](../concept/2026-12-15-greet-command-line-greeter.md).
 - **Scope:** a private package manifest (ES modules, Node.js 26 engine, test command), the Node.js
-  version file `.nvmrc`, the entry module `greet.js` and one child-process `node:test` test for
-  `node greet.js Ada`.
+  version file `.nvmrc`, the entry module `greet.js` and two child-process `node:test` tests:
+  `node greet.js Ada` and `node greet.js " Ada Lovelace "` (the name is printed unchanged).
 - **Affected requirement IDs:** GREET-001 (new).
 - **Non-goals:** usage errors (WP2) and the README section (WP3); localization, npm publication or
   any release process, configuration, options such as `--help`, colored output, a `bin` entry or
   global install, dependencies of any kind, a CI workflow.
 - **Decisions:** plain Node.js 26, ES modules, zero dependencies, `node:test`
   (ADR: plain-node-js-26-es-modules-zero-dependencies-node-test); `.nvmrc` is the version file;
-  the test starts `greet.js` with the running Node.js binary and compares full streams and the
-  exit code.
+  the tests start `greet.js` with the running Node.js binary and compare full streams and the
+  exit code; the requirement lives in the capability `command-line`.
 - **Glossary changes:** none; the plan uses the terms of the founding glossary.
 - **Risks:** low; until WP2 lands, any call other than one valid name has no defined behavior;
-  without CI the test runs only locally.
+  without CI the tests run only locally, and the Node.js 26 run is proven by recording
+  `node --version` with the `npm test` run.
 - Requirement delta: add GREET-001 — Greets one name
 
 ## Requirement
@@ -72,7 +73,7 @@ error stays empty, the exit code is 0 and `npm test` passes; zero dependencies, 
 | `package.json` | New: private manifest with `"type": "module"`, engine field `node` set to `26.x`, script `test` running `node --test`; no dependency fields and no `bin` entry |
 | `.nvmrc` | New: pins Node.js `26` |
 | `greet.js` | New: entry module that greets the first command-line argument |
-| `test/greet.test.js` | New: child-process `node:test` test for `node greet.js Ada` |
+| `test/greet.test.js` | New: child-process `node:test` tests for `node greet.js Ada` and `node greet.js " Ada Lovelace "` |
 
 ## Implementation details
 
@@ -90,8 +91,11 @@ error stays empty, the exit code is 0 and `npm test` passes; zero dependencies, 
    the test file's directory (`import.meta.dirname`), run it with `spawnSync` from
    `node:child_process` using `process.execPath`, the argument `Ada` and UTF-8 encoding, and
    assert that standard output equals `Hello, Ada!` plus a newline, standard error equals the empty
-   string and the exit status is 0.
-5. Run `npm test` and `node greet.js Ada` on Node.js 26.
+   string and the exit status is 0. Add a second test that runs it the same way with the single
+   argument ` Ada Lovelace ` (leading and trailing space) and asserts that standard output equals
+   `Hello,  Ada Lovelace !` plus a newline, standard error is empty and the exit status is 0.
+5. Run `node --version` (expect `v26.x`), then `npm test` and `node greet.js Ada`, and record the
+   version output with the test run.
 
 ### Edge cases
 
@@ -100,14 +104,17 @@ error stays empty, the exit code is 0 and `npm test` passes; zero dependencies, 
 - A missing, empty or whitespace-only name, more than one argument, or an argument starting with
   `-`: outside this slice. WP2 defines the usage error for them; this slice adds no handling and no
   test for them, and no test may rely on their current behavior.
-- A Node.js version other than 26: the engine field and `.nvmrc` name the expected version; npm
-  only warns on an engine mismatch, so running on Node.js 26 is the developer's responsibility.
+- A name with spaces or surrounding whitespace, passed as one quoted argument: printed unchanged,
+  without trimming; the second test guards this.
+- A Node.js version other than 26: the engine field and `.nvmrc` are advisory only; npm does not
+  check them for `npm test` on the root package, so the run proves Node.js 26 only through the
+  recorded `node --version` output.
 
 ## Requirement deltas
 
 ### add GREET-001
 
-Capability: greeting
+Capability: command-line
 
 ```markdown
 ## GREET-001: Greets one name
@@ -122,6 +129,13 @@ with the name printed unchanged, writes nothing to standard error and exits with
 - THEN standard output is exactly `Hello, Ada!` followed by one newline
 - AND standard error is empty
 - AND the exit code is 0
+
+### Scenario: Name printed unchanged
+
+- WHEN a developer runs `node greet.js " Ada Lovelace "`
+- THEN standard output is exactly `Hello,  Ada Lovelace !` followed by one newline
+- AND standard error is empty
+- AND the exit code is 0
 ```
 
 ## Acceptance criteria
@@ -133,13 +147,18 @@ with the name printed unchanged, writes nothing to standard error and exits with
   `test` script running `node --test`, and has no `dependencies`, `devDependencies` or `bin`
   field.
 - [ ] `.nvmrc` pins Node.js 26.
-- [ ] `test/greet.test.js` starts `greet.js` with the argument `Ada` as a child process under
-  `node:test` and asserts the full standard output, the full standard error and the exit code.
-- [ ] `npm test` passes on Node.js 26 and reports the test above as passed.
+- [ ] `node greet.js " Ada Lovelace "` writes exactly `Hello,  Ada Lovelace !` plus one newline to
+  standard output, nothing to standard error, and exits with code 0.
+- [ ] `test/greet.test.js` starts `greet.js` as a child process under `node:test` with the argument
+  `Ada` and with the argument ` Ada Lovelace `, and asserts the full standard output, the full
+  standard error and the exit code of each.
+- [ ] `npm test` passes and reports both tests as passed, and the recorded `node --version` output
+  of that run shows `v26.x`.
 
 ## Validation plan
 
-- `npm test` on Node.js 26: the child-process test passes.
+- `node --version` reports `v26.x`; `npm test` in the same environment: both child-process tests
+  pass.
 - Manual check: `node greet.js Ada` shows `Hello, Ada!`, and the shell reports exit code 0.
 - Inspection: `package.json` carries no dependency fields and no `bin` entry, and no lockfile or
   `node_modules` directory is added.
@@ -149,7 +168,41 @@ with the name printed unchanged, writes nothing to standard error and exits with
 - Node.js 26 is installed where the tests run; without CI, the delivering workflow records the
   local `npm test` run.
 - `.nvmrc` is the version file; the concept named only "a version file".
-- The exact text of the usage line is decided in WP2, the README section in WP3.
+- The exact text of the usage line is decided in WP2, the README section in WP3; WP2 adds its
+  usage-error requirement to the same capability `command-line`.
+- The build branch is cut on top of the foundation commits (setup, concept, founding documents and
+  this plan), which are not yet on `origin/fixture/foundation-acceptance-base`; the delivery pull
+  request into that base therefore carries them together with this slice.
+
+## Plan review
+
+**Result:** Approved
+
+### Summary
+
+| Area            | Critical | Important | Note |
+| --------------- | -------- | --------- | ---- |
+| Architecture    | 0        | 0         | 1    |
+| Security        | 0        | 0         | 0    |
+| Data protection | 0        | 0         | 0    |
+| Error cases     | 0        | 0         | 1    |
+| Testability     | 0        | 0         | 1    |
+| Scope           | 0        | 0         | 0    |
+| Maintainability | 0        | 0         | 1    |
+
+### Findings
+
+- **Note — Error cases / Testability:** the plan claimed npm warns on an engine mismatch and gave
+  no proof that the run used Node.js 26. Incorporated: the engine field and `.nvmrc` are advisory;
+  validation records `node --version` (`v26.x`) with the `npm test` run.
+- **Note — Testability:** GREET-001 promises the name is printed unchanged, but only `Ada` was
+  tested. Decided by the user: a second scenario and test with ` Ada Lovelace ` in this slice.
+- **Note — Maintainability:** the capability `greeting` would not fit WP2's usage-error
+  requirement, and requirements cannot later move between capability files. Decided by the user:
+  capability `command-line`.
+- **Note — Architecture:** the base branch does not yet contain the foundation documents this plan
+  links and whose entry state archival updates. Incorporated as an assumption: the build branch is
+  cut on top of the foundation commits.
 
 ## Open points
 
