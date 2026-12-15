@@ -1,0 +1,1 @@
+Confirmed orders show their billing address.
