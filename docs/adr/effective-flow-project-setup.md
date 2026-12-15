@@ -1,29 +1,14 @@
 # Effective Flow project setup
 
-## Status
+## Configuration
 
-Aktiv
-
-## Kontext
-
-Dieses öffentliche Testrepository dient dem begrenzten Issue-Buddy-Probelauf. Die versionierte Einrichtung erlaubt das Lesen und lokale Planen; der Gastauftrag verwendet ausschließlich den Dry-Run.
-
-## Konfiguration
-
-| Schlüssel | Wert |
+| Key | Value |
 | --- | --- |
-| language.project | de |
-| language.source | en |
-| language.documentation.user | de |
-| language.documentation.technical | de |
-| language.workflow | de |
-| language.forge | de |
-| language.git | en |
+| language.project | en |
+| language.workflow | en |
 | tracker.mode | remote |
-| tracker.remoteToolOverride | gh |
+| tracker.remoteToolOverride | github |
 | plan.dir | docs/plan |
-| delivery.baseBranch | origin/main |
-| delivery.branchPrefix | effective-flow |
-| worktree.enabled | false |
-| mergeGate.completion | merge |
-| mergeGate.requireAllChecks | true |
+| system.dir | docs/system |
+| delivery.baseBranch | origin/ef-1045-zxm4uc-base |
+| delivery.completion | branch |
