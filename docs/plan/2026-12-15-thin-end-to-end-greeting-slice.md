@@ -170,9 +170,9 @@ with the name printed unchanged, writes nothing to standard error and exits with
 - `.nvmrc` is the version file; the concept named only "a version file".
 - The exact text of the usage line is decided in WP2, the README section in WP3; WP2 adds its
   usage-error requirement to the same capability `command-line`.
-- The build branch is cut on top of the foundation commits (setup, concept, founding documents and
-  this plan), which are not yet on `origin/fixture/foundation-acceptance-base`; the delivery pull
-  request into that base therefore carries them together with this slice.
+- The foundation commits (setup, concept, founding documents and this plan) are fast-forwarded onto
+  `origin/fixture/foundation-acceptance-base` before the build, so the build branch is cut on top of
+  them and the delivery pull request carries only this slice and the plan archival.
 
 ## Plan review
 
@@ -201,8 +201,8 @@ with the name printed unchanged, writes nothing to standard error and exits with
   requirement, and requirements cannot later move between capability files. Decided by the user:
   capability `command-line`.
 - **Note — Architecture:** the base branch does not yet contain the foundation documents this plan
-  links and whose entry state archival updates. Incorporated as an assumption: the build branch is
-  cut on top of the foundation commits.
+  links and whose entry state archival updates. Incorporated as an assumption: the foundation
+  commits reach the base before the build.
 
 ## Open points
 
