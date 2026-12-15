@@ -2,7 +2,7 @@
 
 ## FIXACC-001: Assign an invoice number
 
-An issued invoice carries the next number in its series.
+An issued invoice carries the next number in its fiscal-year series.
 
 ### Scenario: Issue an invoice
 
