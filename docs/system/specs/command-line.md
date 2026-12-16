@@ -17,3 +17,4 @@ Started as `node greet.js <name>` with exactly one name that is not empty, not w
 - THEN standard output is exactly `Hello,  Ada Lovelace !` followed by one newline
 - AND standard error is empty
 - AND the exit code is 0
+- AND the exact spacing of the input name is preserved
