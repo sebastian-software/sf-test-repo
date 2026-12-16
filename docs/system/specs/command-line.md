@@ -8,6 +8,7 @@ Started as `node greet.js <name>` with exactly one name that is not empty, not w
 
 - WHEN a developer runs `node greet.js Ada`
 - THEN standard output is exactly `Hello, Ada!` followed by one newline
+- AND no additional output is printed
 - AND standard error is empty
 - AND the exit code is 0
 
