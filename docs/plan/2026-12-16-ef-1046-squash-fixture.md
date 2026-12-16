@@ -3,6 +3,7 @@
 **Plan status:** Not implemented
 **Source:** Synthetic fixture for Effective Flow #1046
 **Recommended workflow:** Bugfix (`effective-flow fix`)
+**Base branch:** origin/ef-1046-orzfvx-loose
 
 ## Approval view
 
