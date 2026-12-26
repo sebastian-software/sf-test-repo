@@ -5,4 +5,4 @@ jobs:
   slow:
     runs-on: ubuntu-latest
     steps:
-      - run: sleep 420
+      - run: "true"

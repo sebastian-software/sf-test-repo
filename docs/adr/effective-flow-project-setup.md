@@ -6,7 +6,7 @@ Aktiv
 
 ## Kontext
 
-Dieses öffentliche Testrepository dient dem begrenzten Issue-Buddy-Probelauf. Die versionierte Einrichtung erlaubt das Lesen und lokale Planen; der Gastauftrag verwendet ausschließlich den Dry-Run.
+Dieser Branch des öffentlichen Testrepositorys dient Läufen von `merge-gate` gegen eigene Test-Pull-Requests.
 
 ## Konfiguration
 
@@ -22,8 +22,10 @@ Dieses öffentliche Testrepository dient dem begrenzten Issue-Buddy-Probelauf. D
 | tracker.mode | remote |
 | tracker.remoteToolOverride | gh |
 | plan.dir | docs/plan |
-| delivery.baseBranch | origin/main |
+| delivery.baseBranch | origin/ef-wp0-launch-base |
 | delivery.branchPrefix | effective-flow |
 | worktree.enabled | false |
 | mergeGate.completion | merge |
 | mergeGate.requireAllChecks | true |
+| structure.version | 2 |
+| structure.initialization | greenfield |
