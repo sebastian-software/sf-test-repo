@@ -6,7 +6,7 @@ Aktiv
 
 ## Kontext
 
-Dieses öffentliche Testrepository dient dem begrenzten Issue-Buddy-Probelauf. Die versionierte Einrichtung erlaubt das Lesen und lokale Planen; der Gastauftrag verwendet ausschließlich den Dry-Run.
+Dieser Branch dient Proben mit Threads und Draft-PRs.
 
 ## Konfiguration
 
