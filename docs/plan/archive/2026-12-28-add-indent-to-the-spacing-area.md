@@ -1,6 +1,6 @@
 # Add indent to the spacing area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-28-spacing-ab-codex#3
@@ -20,7 +20,7 @@ Package 3 adds `indent(text, count)` to the spacing area. `indent('a\n\nb', 2)` 
 
 ## Outcome checkpoint
 
-**Primary source:** `github.com/sebastian-software/sf-test-repo`, package 3 of the [spacing concept](../concept/2026-12-28-spacing-ab-codex.md#roadmap-and-work-packages).
+**Primary source:** `github.com/sebastian-software/sf-test-repo`, package 3 of the [spacing concept](../../concept/2026-12-28-spacing-ab-codex.md#roadmap-and-work-packages).
 
 **Original outcome:** Indent each nonempty line by the requested number of spaces, reject negative counts, and pass the spacing gate with the new module, test, public export, and README entry.
 
@@ -149,3 +149,16 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- Added `indent(text, count)` to the spacing API. It validates the count before splitting, prefixes nonempty lines with literal spaces, and joins the segments with LF.
+- The implementation reuses `splitLines` and creates the prefix only when a nonempty line needs it. The spacing README documents the public contract.
+- The focused `indent` tests and `npm run check:spacing` passed through `t3-project`. The spacing gate passed the layout check and all seven tests. An earlier offline attempt stopped during npm bootstrap, and the runner's default network allowed the retry to complete.
+
+## Review findings
+
+**Date:** 2026-12-28
+**Reviewer:** Node.js reviewer
+
+No findings found.
