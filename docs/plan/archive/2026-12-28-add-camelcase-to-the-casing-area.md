@@ -1,6 +1,6 @@
 # Add camelCase to the casing area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-28-casing-ab-claude#2
@@ -169,3 +169,23 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- **Requirement:** `camelCase(text)` is exported by the `casing` area and joins the words of a text in camel case, as planned.
+- **Architecture decisions:** implemented as planned, without deviations. The words come from `splitWords`; every word is lower-cased, and `capitalize` is applied to all but the first.
+- **Affected files:** `areas/casing/camel-case.mjs`, `areas/casing/camel-case.test.mjs`, `areas/casing/index.mjs`, `areas/casing/README.md`.
+- **Implementation details:** one expression without state, dependencies, a word rule of its own or handling for values that are not strings.
+- **Documentation:** the `README.md` of the area describes the function. The root `README.md` and `AGENTS.md` name no single functions and stay as they are.
+
+## Test results
+
+- `npm run check:casing`, run in the environment `sf-test-repo-160b54`: exit code 0, layout ok, 10 of 10 tests passed, 5 of them for `camelCase`. They cover every return value of the acceptance criteria.
+- The files in `areas/casing/` did not change after that run, so the final check had no test to repeat.
+
+## Review findings
+
+**Date:** 2026-12-28
+**Reviewer:** effective-flow-nodejs-reviewer
+
+No findings found.
