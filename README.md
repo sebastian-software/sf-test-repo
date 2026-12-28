@@ -17,3 +17,5 @@ functions, one file per function, one test file beside it and a short `README.md
 | `wrapping` | Breaking text at a width                   |
 
 Requires Node.js 22 or newer. `AGENTS.md` describes the checks.
+
+The areas are independent of each other.
