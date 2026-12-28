@@ -1,6 +1,6 @@
 # Add splitLines to the spacing area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-28-spacing-ab-codex#1
@@ -20,7 +20,7 @@ Add a public `splitLines(text)` function so callers and later spacing packages c
 
 ## Outcome checkpoint
 
-**Primary source:** `github.com/sebastian-software/sf-test-repo`, package 1 of the [spacing concept](../concept/2026-12-28-spacing-ab-codex.md#roadmap-and-work-packages).
+**Primary source:** `github.com/sebastian-software/sf-test-repo`, package 1 of the [spacing concept](../../concept/2026-12-28-spacing-ab-codex.md#roadmap-and-work-packages).
 
 **Original outcome:** Split a string on LF and CRLF. Return `['']` for an empty string. Add the module and its test, update the area export and README, and pass the spacing gate.
 
@@ -119,3 +119,16 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- `splitLines(text)` uses one separator for LF and CRLF, preserving empty segments and all other characters.
+- The spacing entry point exports the function. The area README documents its behavior, and the tests cover every approved case through the public entry point.
+- The focused test and `npm run check:spacing` both passed through `t3-project`. The spacing gate passed the layout check and both tests. The final validation found no changes since the full gate.
+
+## Review findings
+
+**Date:** 2026-12-28
+**Reviewer:** Node.js reviewer
+
+No findings found.
