@@ -1,0 +1,20 @@
+{
+  "name": "sf-test-repo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Small text library without dependencies",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check:casing": "node tools/check.mjs casing",
+    "check:counting": "node tools/check.mjs counting",
+    "check:notes": "node tools/check.mjs notes",
+    "check:padding": "node tools/check.mjs padding",
+    "check:shuffle": "node tools/check.mjs shuffle",
+    "check:snippets": "node tools/check.mjs snippets",
+    "check:spacing": "node tools/check.mjs spacing",
+    "check:wrapping": "node tools/check.mjs wrapping"
+  }
+}

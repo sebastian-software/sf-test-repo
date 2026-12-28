@@ -2,28 +2,37 @@
 
 ## Status
 
-Aktiv
+Active
 
-## Kontext
+## Context
 
-Dieses öffentliche Testrepository dient dem begrenzten Issue-Buddy-Probelauf. Die versionierte Einrichtung erlaubt das Lesen und lokale Planen; der Gastauftrag verwendet ausschließlich den Dry-Run.
+This ADR holds the tracked Effective Flow configuration of this branch. `.effective-flow/` is private
+runtime state and ignored by Git.
 
-## Konfiguration
+## Configuration
 
-| Schlüssel | Wert |
-| --- | --- |
-| language.project | de |
-| language.source | en |
-| language.documentation.user | de |
-| language.documentation.technical | de |
-| language.workflow | de |
-| language.forge | de |
-| language.git | en |
-| tracker.mode | remote |
-| tracker.remoteToolOverride | gh |
-| plan.dir | docs/plan |
-| delivery.baseBranch | origin/main |
-| delivery.branchPrefix | effective-flow |
-| worktree.enabled | false |
-| mergeGate.completion | merge |
-| mergeGate.requireAllChecks | true |
+| Key                                  | Value                         |
+| ------------------------------------ | ----------------------------- |
+| structure.version                    | 2                             |
+| structure.initialization             | greenfield                    |
+| language.project                     | en                            |
+| language.source                      | en                            |
+| language.documentation.user          | en                            |
+| language.documentation.technical     | en                            |
+| language.workflow                    | en                            |
+| language.forge                       | en                            |
+| language.git                         | en                            |
+| plan.dir                             | docs/plan                     |
+| concept.dir                          | docs/concept                  |
+| review.profile                       | focused                       |
+| review.autoConfirmScope              | true                          |
+| delivery.baseBranch                  | origin/ef-wp6-acceptance-base |
+| delivery.branchPrefix                | effective-flow                |
+| delivery.completion                  | pr                            |
+| delivery.prReview                    | off                           |
+| worktree.enabled                     | true                          |
+| worktree.setup                       | none                          |
+| tracker.mode                         | remote                        |
+| tracker.remoteToolOverride           | auto                          |
+| mergeGate.completion                 | report                        |
+| validation.capacityWaitBudgetMinutes | 10                            |
