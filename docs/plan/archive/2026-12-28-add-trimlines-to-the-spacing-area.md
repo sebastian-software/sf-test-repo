@@ -1,6 +1,6 @@
 # Add trimLines to the spacing area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-28-spacing-ab-codex#2
@@ -117,3 +117,16 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- Added `trimLines(text)` to the spacing API. It uses `splitLines`, removes trailing U+0020 spaces from each segment, and rejoins the segments with LF.
+- Updated the spacing index and README. The public API tests cover mixed separators, blank and final lines, empty input, and preservation of tabs, lone CR, and Unicode line separators.
+- The focused test and `npm run check:spacing` both passed through `t3-project`. The spacing gate passed the layout check and all three area tests.
+
+## Review findings
+
+**Date:** 2026-12-28
+**Reviewer:** Node.js reviewer
+
+No findings found.
