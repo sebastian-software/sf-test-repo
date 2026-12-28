@@ -1,6 +1,6 @@
 # Add splitWords to the casing area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-28-casing-ab-claude#1
@@ -129,3 +129,23 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- **Requirement:** `splitWords(text)` is exported by the `casing` area and gives word splitting one owner, as planned.
+- **Architecture decisions:** implemented as planned, without deviations. Words are matched as runs of `\p{L}` and `\p{Nd}` with the `u` flag; a text without a match returns `[]`.
+- **Affected files:** `areas/casing/split-words.mjs`, `areas/casing/split-words.test.mjs`, `areas/casing/index.mjs`, `areas/casing/README.md`.
+- **Implementation details:** one expression without state, dependencies or handling for values that are not strings.
+- **Documentation:** the `README.md` of the area describes the function. The root `README.md` and `AGENTS.md` name no single functions and stay as they are.
+
+## Test results
+
+- `npm run check:casing`, run in the environment `sf-test-repo-160b54`: exit code 0, layout ok, 5 of 5 tests passed, 4 of them for `splitWords`.
+- The files in `areas/casing/` did not change after that run, so the final check had no test to repeat.
+
+## Review findings
+
+**Date:** 2026-12-28
+**Reviewer:** effective-flow-nodejs-reviewer
+
+No findings found.
