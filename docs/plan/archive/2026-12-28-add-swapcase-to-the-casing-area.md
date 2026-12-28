@@ -1,6 +1,6 @@
 # Add swapCase to the casing area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-28-casing-ab-claude#3
@@ -130,3 +130,23 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- **Requirement:** `swapCase(text)` is exported by the `casing` area and swaps upper and lower case of every letter, as planned.
+- **Architecture decisions:** implemented as planned, without deviations. The text is walked by code points; a character that differs from its lower-case form is lower-cased, every other character is upper-cased.
+- **Affected files:** `areas/casing/swap-case.mjs`, `areas/casing/swap-case.test.mjs`, `areas/casing/index.mjs`, `areas/casing/README.md`.
+- **Implementation details:** one expression without state, dependencies, a letter pattern of its own or handling for values that are not strings.
+- **Documentation:** the `README.md` of the area describes the function. The root `README.md` and `AGENTS.md` name no single functions and stay as they are.
+
+## Test results
+
+- `npm run check:casing`, run in the environment `sf-test-repo-160b54`: exit code 0, layout ok, 15 of 15 tests passed, 5 of them for `swapCase`. They cover every return value of the acceptance criteria.
+- The files in `areas/casing/` did not change after that run, so the final check had no test to repeat.
+
+## Review findings
+
+**Date:** 2026-12-28
+**Reviewer:** effective-flow-nodejs-reviewer
+
+No findings found.
