@@ -1,6 +1,6 @@
 # Add snippetLength to the snippets area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-29-snippets-c2-codex#3
@@ -62,3 +62,7 @@ Independent review confirmed the scope, public API and validation gate. The revi
 ## Open points
 
 - No open points.
+
+## Build completion
+
+Added and documented `snippetLength(text)` and tested it through the public snippets index. The independent implementation review found no issues. The prescribed `npm run check:snippets` gate passed in `sf-test-repo-160b54` with layout validation and all nine tests passing.
