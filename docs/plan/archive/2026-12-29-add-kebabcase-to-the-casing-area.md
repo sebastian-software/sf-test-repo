@@ -1,6 +1,6 @@
 # Add kebabCase to the casing area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-29-notes-c2-claude#1
@@ -208,3 +208,20 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- **Requirement:** `kebabCase(text)` turns a title into a readable address, as planned.
+- **Architecture decisions:** unchanged. The function collects the words and joins them, and imports nothing.
+- **Affected files:** `areas/casing/kebab-case.mjs` and `areas/casing/kebab-case.test.mjs` are new; `areas/casing/index.mjs` and
+  `areas/casing/README.md` each got one line.
+- **Implementation details:** a word matches `[\p{L}\p{Nd}][\p{L}\p{Nd}\p{M}]*` with the flags `g` and `u` in the lower-cased text.
+- **Test results:** `npm run check:casing` passed with 5 tests in total, 4 of them new. The code did not change after that run.
+- **Review result:** no findings.
+
+## Review findings
+
+**Date:** 2026-12-29
+**Reviewer:** effective-flow-nodejs-reviewer
+
+No findings found.
