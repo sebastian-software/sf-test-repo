@@ -1,6 +1,6 @@
 # Add softWrap to the wrapping area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-28-wrapping-d-claude#1
@@ -140,3 +140,38 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+**Requirement:** implemented as planned: `softWrap(text, width)` breaks one paragraph between words and leaves a longer word whole.
+
+**Architecture decisions:** as planned. The function has its own file without imports, checks the width before the text, splits at `\s+` and counts characters by code point.
+
+**Affected files:**
+
+- `areas/wrapping/soft-wrap.mjs`: the function with its comment.
+- `areas/wrapping/soft-wrap.test.mjs`: six tests, one for each behavior in the acceptance criteria.
+- `areas/wrapping/index.mjs`: the export.
+- `areas/wrapping/README.md`: the line about the function.
+
+**Implementation details:** the lines are filled greedily; a word joins the current line when the joined line has at most `width` characters. `hardWrap`, the other areas and `tools/` are unchanged.
+
+**Test results:** `npm run check:wrapping` passed with exit code 0 on the final code: layout ok, 7 of 7 tests, the existing `hardWrap` test included.
+
+**Documentation:** the area's `README.md` and the comment above the function are updated. The root `README.md` and `AGENTS.md` need no change.
+
+**Pending post-merge criteria:** none.
+
+## Review findings
+
+**Date:** 2026-12-29
+**Reviewer:** Node.js reviewer
+
+### Summary
+
+| Status | Count |
+|---|---:|
+| Fixed | 1 |
+| Open / Not implemented | 0 |
+
+One further note was closed without a change: `softWrap` counts the current line again for every word, which does not matter at terminal widths.
