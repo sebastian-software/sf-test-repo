@@ -6,3 +6,4 @@ Functions for the upper and lower case of words.
 - `capitalize(text)` upper-cases the first character.
 - `splitWords(text)` returns the words of a text as an array; words are runs of letters and digits.
 - `swapCase(text)` swaps upper and lower case of every letter and leaves all other characters as they are.
+- `upperFor(text, locale)` upper-cases a text by the rules of the given locale, a language tag such as `tr`.
