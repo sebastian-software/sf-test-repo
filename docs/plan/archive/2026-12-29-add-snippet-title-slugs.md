@@ -1,6 +1,6 @@
 # Add snippet title slugs
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-28-snippets-c-codex#1
@@ -16,7 +16,7 @@
 
 ## Requirement
 
-Work package 1 of the [Snippet details concept](../concept/2026-12-28-snippets-c-codex.md) adds a pure string helper for new snippet addresses. This is a feature because it adds a public API to the snippets area. It takes one title string and needs no directory, filename, options, or dependencies.
+Work package 1 of the [Snippet details concept](../../concept/2026-12-28-snippets-c-codex.md) adds a pure string helper for new snippet addresses. This is a feature because it adds a public API to the snippets area. It takes one title string and needs no directory, filename, options, or dependencies.
 
 ## Outcome checkpoint
 
@@ -113,3 +113,23 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+The snippets area exports `snippetSlug(title)` for deriving an address from a title. The helper lowercases the title, normalizes it to NFC and joins runs of Unicode letters and decimal digits with hyphens. The area README documents the empty-string result. The public-export tests cover punctuation, equivalent accented spellings, combining marks, decimal digits and superscript numbers.
+
+`npm run check:snippets` passed the area layout check and all five tests before review. Review identified one test gap for non-decimal numbers. The subsequent focused run of `node --test areas/snippets/snippet-slug.test.mjs` passed all five slug tests, including the added superscript case. Both commands ran in `sf-test-repo-160b54`.
+
+## Review findings
+
+**Date:** 2026-12-29
+**Reviewer:** Node.js reviewer
+
+### Summary
+
+| Status | Count |
+|---|---:|
+| Fixed | 1 |
+| Open / Not implemented | 0 |
+
+The follow-up review confirmed that the added test distinguishes Unicode decimal digits from other Unicode numbers.
