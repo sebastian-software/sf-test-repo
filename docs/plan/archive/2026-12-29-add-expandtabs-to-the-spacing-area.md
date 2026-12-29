@@ -1,6 +1,6 @@
 # Add expandTabs to the spacing area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-28-spacing-ab-codex#4
@@ -167,3 +167,21 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- Added `expandTabs(text, tabWidth)` to the spacing API. It validates the width before processing text, uses `splitLines`, and counts Unicode code points to reach the next tab stop on each line.
+- Added public-export tests and documented tab stops, line handling, and string-size limits in the spacing README.
+- The focused test passed all six cases through `t3-project`. The complete `npm run check:spacing` gate passed the layout check and all 13 tests after the README correction.
+
+## Review findings
+
+**Date:** 2026-12-29
+**Reviewer:** Node.js reviewer
+
+### Summary
+
+| Status | Count |
+|---|---:|
+| Fixed | 1 |
+| Open / Not implemented | 0 |
