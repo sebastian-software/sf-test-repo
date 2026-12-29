@@ -1,6 +1,6 @@
 # Add deterministic text interleaving
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-28-shuffle-counting-e-codex#1
@@ -100,3 +100,21 @@ The initial review raised three notes. They were incorporated.
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- Implemented deterministic alternation in `interleave(first, second)`, starting with the first
+  input and preserving the order of the remainder.
+- Used native string iteration. Added the public shuffle export, documented the function in the
+  area README and checked character counts with multiplicity in the sampling invariant.
+- The focused tests passed all five cases, including empty inputs, whitespace and Unicode. The
+  prescribed `npm run check:shuffle` gate passed the layout check, all six tests and 1,500 seconds
+  of sampling.
+- Final validation confirmed that review left the tested product files unchanged.
+
+## Review findings
+
+**Date:** 2026-12-29
+**Reviewer:** Node.js reviewer
+
+No findings found.
