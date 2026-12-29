@@ -1,6 +1,6 @@
 # Add snippetTitle to the snippets area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-29-snippets-c2-codex#2
@@ -63,3 +63,7 @@ The review confirmed that the four snippets files, public API checks and combine
 ## Open points
 
 - No open points.
+
+## Build completion
+
+Added and documented `snippetTitle` and tested it through the snippets index. The independent implementation review found no issues. The prescribed `npm run check:snippets` gate passed in `sf-test-repo-160b54` with layout validation and all five tests passing.
