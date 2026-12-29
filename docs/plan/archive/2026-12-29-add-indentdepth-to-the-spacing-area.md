@@ -1,6 +1,6 @@
 # Add indentDepth to the spacing area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-28-spacing-ab-codex#5
@@ -140,3 +140,16 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- Added `indentDepth(line, tabWidth)` to the spacing API. It measures the leading literal spaces and tabs and uses `expandTabs` for tab stops and width validation. A line containing only spaces and tabs contributes its full expanded length.
+- Added the public export, five tests for the specified input and error cases, and a spacing README entry.
+- The five focused tests passed through `t3-project`. The complete `npm run check:spacing` gate passed the layout check and all 18 tests. Final validation confirmed that the reviewed code, tests, and README matched the files covered by that gate.
+
+## Review findings
+
+**Date:** 2026-12-29
+**Reviewer:** Node.js reviewer
+
+No findings found.
