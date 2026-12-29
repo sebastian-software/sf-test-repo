@@ -1,6 +1,6 @@
 # Add whitespace-based word counting
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-28-shuffle-counting-e-codex#2
@@ -98,3 +98,19 @@ The internal review found no issues after the plan clarified drift checks and ru
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- Implemented package 2 of the [interleaving and word count concept](../../concept/2026-12-28-shuffle-counting-e-codex.md).
+- Exported `countWords(text)` from the counting area. It counts matches of `/\S+/g` and returns zero
+  when there are no matches. The area README describes the public function.
+- On Node.js 24.22.2, the focused public API test passed. The prescribed `npm run check:counting`
+  gate passed the layout check and both counting tests. The reviewed counting files matched the
+  files that passed the gate.
+
+## Review findings
+
+**Date:** 2026-12-29
+**Reviewer:** Node.js reviewer
+
+No findings found.
