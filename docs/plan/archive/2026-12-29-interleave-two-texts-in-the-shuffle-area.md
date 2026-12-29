@@ -1,6 +1,6 @@
 # Interleave two texts in the shuffle area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-29-shuffle-e2-codex#1
@@ -111,3 +111,19 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- Added and documented `interleave(first, second)` in the shuffle area. It alternates Unicode code points and keeps the longer input's remainder in order.
+- Added tests through the public export and a sampling invariant that preserves character multiplicity. The independent review confirmed that the comparison preserves code-point boundaries and that tests cover supplementary characters in both inputs.
+- `npm run check:shuffle` exited 0 in the project runner after the review correction. It passed the layout check, all six shuffle tests, and 1,500 seconds of sampling.
+
+## Review findings
+
+**Date:** 2026-12-29
+**Reviewer:** Node.js reviewer
+
+| Status | Count |
+| --- | ---: |
+| Fixed | 1 |
+| Open / Not implemented | 0 |
