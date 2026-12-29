@@ -1,6 +1,6 @@
 # Add kebabCase(text) to the casing area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-29-notes-c3-claude#1
@@ -166,3 +166,21 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- **Requirement:** `kebabCase(text)` is available from `areas/casing/index.mjs` and turns `Hello, big World!` into `hello-big-world`; a text without letters or digits gives an empty string.
+- **Architecture decisions:** implemented as planned, without deviations. One Unicode-aware pattern collects the words of the lower-cased text, and single hyphens join them.
+- **Affected files:** `areas/casing/kebab-case.mjs` and `areas/casing/kebab-case.test.mjs` are new; `areas/casing/index.mjs` and `areas/casing/README.md` each gained one line.
+- **Implementation details:** the test file was written first and failed because of the missing export. It imports from `areas/casing/index.mjs`, so it also covers the export.
+- **Test results:** `npm run check:casing` passed with exit code 0: layout ok, 5 tests passed. The code did not change after that run.
+- **Documentation:** the area's `README.md` describes the function. The root `README.md` and `AGENTS.md` list no single functions and needed no change.
+- **Pending post-merge criteria:** none.
+- **Review result:** no findings, so there is no external review report.
+
+## Review findings
+
+**Date:** 2026-12-29
+**Reviewer:** effective-flow-nodejs-reviewer
+
+No findings found.
