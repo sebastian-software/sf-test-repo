@@ -7,7 +7,7 @@
 
 - **Outcome:** The `casing` area turns text into the usual spellings of identifiers and headings.
 - **First version:** 5 work packages, one function with its test each: `splitWords(text)`, `camelCase(text)`, `swapCase(text)`, `upperFor(text, locale)`, `titleFor(text, locale)`.
-- **Non-goals:** No locale-specific casing. No options.
+- **Non-goals:** No locale-specific casing outside `upperFor` and `titleFor`. No options.
 - **Decisions:** one shared rule for words; every function returns a new string and never throws for an empty text.
 - **Risks:** A digit inside a word does not start a new word; callers with other rules have to split themselves.
 - **Checks:** `npm run check:casing`.
@@ -39,7 +39,7 @@ use it.
 
 ### Non-goals
 
-- No locale-specific casing: every function uses the fixed Unicode mapping of `toUpperCase` and `toLowerCase`, takes no locale and gives the same result everywhere
+- No locale-specific casing outside `upperFor` and `titleFor`: every other function uses the fixed Unicode mapping of `toUpperCase` and `toLowerCase`, takes no locale and gives the same result everywhere
 - No options: a function takes only the arguments named here, because every caller needs the same behaviour
 
 ## Technical direction
