@@ -7,7 +7,7 @@
 
 - **Outcome:** The `spacing` area cleans and indents text blocks line by line.
 - **First version:** 5 work packages, one function with its test each: `splitLines(text)`, `trimLines(text)`, `indent(text, count)`, `expandTabs(text, tabWidth)`, `indentDepth(line, tabWidth)`.
-- **Non-goals:** No tab stops. No options.
+- **Non-goals:** No tab stops outside `expandTabs` and `indentDepth`. No options.
 - **Decisions:** one shared rule for lines; results always use `\n`.
 - **Risks:** A text with a single `\r` as line break counts as one line; no known caller has such texts.
 - **Checks:** `npm run check:spacing`.
@@ -39,7 +39,7 @@ use it.
 
 ### Non-goals
 
-- No tab stops: a tab counts as one character like any other, and no function takes, assumes or computes a tab width
+- No tab stops outside `expandTabs` and `indentDepth`: everywhere else a tab counts as one character like any other, and no other function takes, assumes or computes a tab width
 - No options: a function takes only the arguments named here, because every caller needs the same behaviour
 
 ## Technical direction
