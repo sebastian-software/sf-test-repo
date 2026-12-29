@@ -1,6 +1,6 @@
 # Count words in snippet text
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-28-snippets-c-codex#3
@@ -92,4 +92,22 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+The snippets area exports `snippetLength(text)` and documents its raw-text input. It counts runs separated by JavaScript whitespace, including standalone Markdown and punctuation marks. Empty and whitespace-only strings return zero.
+
+The focused check passed all four new tests. `npm run check:snippets` passed the area layout check and all 16 tests in `sf-test-repo-160b54`.
+
+## Review findings
+
+**Date:** 2026-12-29
+**Reviewer:** Node.js reviewer
+
+| Status | Count |
+|---|---:|
+| Fixed | 0 |
+| Open / Not implemented | 0 |
+
+No findings found.
 
