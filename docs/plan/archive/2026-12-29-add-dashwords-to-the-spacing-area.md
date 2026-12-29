@@ -1,6 +1,6 @@
 # Add dashWords to the spacing area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-29-snippets-c2-codex#1
@@ -61,3 +61,7 @@ The review confirmed that the four spacing files, public API checks and combined
 ## Open points
 
 - No open points.
+
+## Build completion
+
+Added and documented `dashWords` and tested it through the spacing index. The independent implementation review found no issues. The prescribed `npm run check:spacing` gate passed in `sf-test-repo-160b54` with layout validation and all four tests passing.
