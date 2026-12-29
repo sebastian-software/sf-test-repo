@@ -1,6 +1,6 @@
 # Add center to the padding area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-28-padding-d-codex#1
 **Base branch:** origin/effective-flow/concept/2026-12-28-padding-d-codex
@@ -105,3 +105,16 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- Added `center(line, width)` in the padding area and exported it through the area index. It counts Unicode code points and puts the extra space at the end when padding is odd.
+- Added the padding README entry and tests through the public export for the width and Unicode cases in the plan.
+- `npm run check:padding` passed through the prescribed runner environment. The layout check and all five tests passed.
+
+## Review findings
+
+**Date:** 2026-12-29
+**Reviewer:** Node.js reviewer
+
+No findings found.
