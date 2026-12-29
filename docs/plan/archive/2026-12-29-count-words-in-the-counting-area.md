@@ -1,6 +1,6 @@
 # Count words in the counting area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-29-shuffle-e2-codex#2
@@ -105,3 +105,19 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- Added `countWords(text)` to the counting area’s public export and documented its JavaScript whitespace rule. The function counts maximal non-whitespace runs and returns zero for empty or whitespace-only text.
+- Added seven cases through the public export in `areas/counting/count-words.test.mjs`. The focused test command exited 0 with four tests passing.
+- `npm run check:counting` exited 0 in the project runner after the README review correction. The layout check and all five counting tests passed.
+
+## Review findings
+
+**Date:** 2026-12-29
+**Reviewer:** Node.js reviewer
+
+| Status | Count |
+| --- | ---: |
+| Fixed | 1 |
+| Open / Not implemented | 0 |
