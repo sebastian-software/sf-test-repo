@@ -1,6 +1,6 @@
 # Add dashWords to the spacing area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-29-snippets-c3-codex#1
@@ -118,3 +118,24 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+
+## Build completion
+
+- Added `dashWords(text)` to the spacing area and its public index. It matches runs of Unicode letters and decimal digits, lowercases each run and joins the runs with ASCII hyphens.
+- Documented the function in the spacing README and tested the public export against all six approved examples.
+- `npm run check:spacing` passed in `sf-test-repo-160b54` with the layout check and all five tests passing.
+
+## Review findings
+
+**Date:** 2026-12-29
+**Reviewer:** Effective Flow Node.js reviewer
+
+### Summary
+
+| Status | Count |
+|---|---:|
+| Fixed | 0 |
+| Open / Not implemented | 0 |
+
+No findings found.
