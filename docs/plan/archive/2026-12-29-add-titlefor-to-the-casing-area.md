@@ -1,6 +1,6 @@
 # Add titleFor to the casing area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-28-casing-ab-claude#5
@@ -143,3 +143,23 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- **Requirement:** `titleFor(text, locale)` is exported by the `casing` area and upper-cases the first character of every word by the rules of the given locale, as planned.
+- **Architecture decisions:** implemented as planned, without deviations. The words come from `splitWords`, the upper case from `upperFor`, and each word is found again in the text from the end of the previous one.
+- **Affected files:** `areas/casing/title-for.mjs`, `areas/casing/title-for.test.mjs`, `areas/casing/index.mjs`, `areas/casing/README.md`.
+- **Implementation details:** one loop over the words that copies everything between and after the first characters unchanged. There are no options, no dependencies and no error handling of its own.
+- **Documentation:** the `README.md` of the area describes the function. The root `README.md` and `AGENTS.md` name no single functions and stay as they are.
+
+## Test results
+
+- `npm run check:casing`, run in the environment `sf-test-repo-160b54`: exit code 0, layout ok, 37 of 37 tests passed, 14 of them for `titleFor`. They cover every return value and the error of the acceptance criteria.
+- The files in `areas/casing/` did not change after that run, so the final check had no test to repeat.
+
+## Review findings
+
+**Date:** 2026-12-29
+**Reviewer:** effective-flow-nodejs-reviewer
+
+No findings found.
