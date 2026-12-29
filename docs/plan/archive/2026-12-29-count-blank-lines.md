@@ -1,6 +1,6 @@
 # Count blank lines
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-29-counting-d2-codex#1
@@ -106,3 +106,16 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+Added `countBlankLines(text)` to the counting area and exported it through the public index. The function counts empty lines and lines containing only ASCII spaces and tabs. A trailing LF does not add another line.
+
+Updated the counting README and added tests for all approved examples. The counting area gate passed the layout check and all four tests.
+
+## Review findings
+
+**Date:** 2026-12-29
+**Reviewer:** Node.js reviewer
+
+No findings found.
