@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "concept": "2026-12-30-reading-time-r7-claude",
+  "entries": [
+    {
+      "conceptRunId": "cr-20261230T125407Z-3d20b0c9",
+      "package": 2,
+      "plan": "2026-12-30-derive-the-reading-time-from-the-number-of-words.md"
+    },
+    {
+      "conceptRunId": "cr-20261230T125407Z-3d20b0c9",
+      "package": 2,
+      "plan": "2026-12-30-set-the-reading-speed-to-250-words-per-minute.md",
+      "revises": "2-D1"
+    }
+  ]
+}
