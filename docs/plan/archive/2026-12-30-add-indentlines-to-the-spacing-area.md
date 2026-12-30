@@ -1,6 +1,6 @@
 # Add indentLines to the spacing area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-30-blocks-p8-codex#3
@@ -115,3 +115,31 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+The spacing index exports `indentLines(text, count)`. The function validates the count and adds
+ASCII spaces to each non-empty line, preserving LF and CRLF delimiters. It creates the indentation
+prefix only when it encounters content, so delimiter-only text also works with very large counts.
+
+The spacing README documents the public API, and a short comment describes line handling in the
+implementation. The root README still describes the area accurately, and the change does not alter
+the repository's architecture, validation commands, or contributor workflow.
+
+All six focused tests and all ten tests in `npm run check:spacing` passed in `sf-test-repo-160b54`.
+The gate also passed its layout check. Final validation confirmed the same product tree.
+
+<!-- effective-flow-decision-record:begin v1 -->
+
+### Scored decisions
+
+No scored decision is recorded for this package.
+
+<!-- effective-flow-decision-record:end -->
+
+## Review findings
+
+**Date:** 2026-12-30
+**Reviewer:** Node.js reviewer
+
+No findings found.
