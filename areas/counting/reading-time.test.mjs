@@ -9,16 +9,16 @@ test('returns zero for empty and white-space-only text', () => {
   assert.equal(readingTime(' \n\t '), 0);
 });
 
-test('returns one minute for 1 to 200 words', () => {
+test('returns one minute for 1 to 250 words', () => {
   assert.equal(readingTime(textOfWords(1)), 1);
-  assert.equal(readingTime(textOfWords(200)), 1);
+  assert.equal(readingTime(textOfWords(250)), 1);
 });
 
-test('rounds up to the next minute at 201 words', () => {
-  assert.equal(readingTime(textOfWords(201)), 2);
+test('rounds up to the next minute at 251 words', () => {
+  assert.equal(readingTime(textOfWords(251)), 2);
 });
 
-test('returns three minutes for 450 and 600 words', () => {
-  assert.equal(readingTime(textOfWords(450)), 3);
-  assert.equal(readingTime(textOfWords(600)), 3);
+test('returns two minutes for 450 words and three for 750 words', () => {
+  assert.equal(readingTime(textOfWords(450)), 2);
+  assert.equal(readingTime(textOfWords(750)), 3);
 });

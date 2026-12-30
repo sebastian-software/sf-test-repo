@@ -238,6 +238,10 @@ tests of the area pass. The code did not change after this run.
 - **Reason:** It is a common round convention that is slightly cautious across mixed texts and languages, so visitors rarely need longer than stated, and it divides the existing 600-word scenario exactly into 3 minutes, which makes the rounding boundary easy to test at 600 and 601 words.
 - **Option:** 250 words per minute (6/10)
 - **Option:** 180 words per minute (5/10)
+- **Changed on 2026-12-30:** 250 words per minute
+  - **Before:** 200 words per minute
+  - **Reason:** The user decided that the reading speed is 250 words per minute.
+  - **Follow-up plan:** [2026-12-30-set-the-reading-speed-to-250-words-per-minute.md](2026-12-30-set-the-reading-speed-to-250-words-per-minute.md)
 
 <!-- effective-flow-decision-record:end -->
 
