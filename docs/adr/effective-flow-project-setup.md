@@ -26,7 +26,7 @@ runtime state and ignored by Git.
 | concept.dir                          | docs/concept                  |
 | review.profile                       | focused                       |
 | review.autoConfirmScope              | true                          |
-| delivery.baseBranch                  | origin/ef-wp6-acceptance-base |
+| delivery.baseBranch                  | origin/ef-wp7-acceptance-base |
 | delivery.branchPrefix                | effective-flow                |
 | delivery.completion                  | pr                            |
 | delivery.prReview                    | off                           |
