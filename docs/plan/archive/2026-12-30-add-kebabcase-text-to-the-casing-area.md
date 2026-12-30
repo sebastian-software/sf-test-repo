@@ -1,6 +1,6 @@
 # Add kebabCase(text) to the casing area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-30-labels-p8-claude#3
@@ -129,3 +129,34 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+**Requirement:** implemented as planned. `kebabCase(text)` is available from the `casing` area.
+
+**Architecture decisions:** unchanged from the plan. The function stands alone and imports nothing.
+
+**Affected files:** `areas/casing/kebab-case.mjs`, `areas/casing/kebab-case.test.mjs`, `areas/casing/index.mjs` and `areas/casing/README.md`.
+
+**Implementation details:** the function trims the text, replaces every run of white space with one hyphen and lower-cases the result without a locale.
+
+**Test results:** `npm run check:casing` passed with exit code 0: layout ok, 11 of 11 tests passed, 4 of them new. Nothing changed in the area after that run.
+
+**Documentation:** the area's `README.md` has the new line. The root `README.md` and `AGENTS.md` needed no change, because neither lists single functions and the checks stayed the same.
+
+**Pending post-merge criteria:** none.
+
+<!-- effective-flow-decision-record:begin v1 -->
+
+### Scored decisions
+
+No scored decision is recorded for this package.
+
+<!-- effective-flow-decision-record:end -->
+
+## Review findings
+
+**Date:** 2026-12-30
+**Reviewer:** effective-flow-nodejs-reviewer
+
+No findings found.
