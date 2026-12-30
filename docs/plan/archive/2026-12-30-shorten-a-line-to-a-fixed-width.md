@@ -1,6 +1,6 @@
 # Shorten a line to a fixed width
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-30-blocks-p8-codex#2
@@ -108,3 +108,18 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- Implemented and exported `shorten(line, width)` in the wrapping area. It validates the width before iterating and stops at the Unicode code-point cutoff.
+- Added public-export tests for truncation, fitting and empty lines, supplementary characters, and invalid widths. Documented the export in the area README.
+- `npm run check:wrapping` exited 0 in `sf-test-repo-160b54`. The layout check and all four tests passed.
+- Independent review found no issues in the four wrapping files.
+
+<!-- effective-flow-decision-record:begin v1 -->
+
+### Scored decisions
+
+No scored decision is recorded for this package.
+
+<!-- effective-flow-decision-record:end -->
