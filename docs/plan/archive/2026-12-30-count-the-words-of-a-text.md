@@ -1,6 +1,6 @@
 # Count the words of a text
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-30-reading-time-r7-claude#1
@@ -173,3 +173,52 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+**Requirement:** Work package 1 of the concept "Honest reading time (r7-claude)": one rule for the
+number of words of a text.
+
+**Architecture decisions:** Implemented as planned. `countWords(text)` counts the unbroken runs of
+characters outside the `\s` class and takes no options. There was no deviation from the plan.
+
+**Affected files:**
+
+- `areas/counting/count-words.mjs` (new)
+- `areas/counting/count-words.test.mjs` (new)
+- `areas/counting/index.mjs`
+- `areas/counting/README.md`
+
+**Implementation details:** `text.match(/\S+/g)?.length ?? 0`, with one comment line that states the
+rule. All acceptance criteria are met.
+
+**Documentation:** The `README.md` line of the area is added. The root `README.md`, `AGENTS.md`, the
+system documents and READ-001 needed no change.
+
+**Test results:** `npm run check:counting` passed with exit code 0: the layout is correct and all 8
+tests of the area pass. The code did not change after this run.
+
+**Pending post-merge criteria:** None.
+
+**Review result:** No findings, so there is no external review report.
+
+<!-- effective-flow-decision-record:begin v1 -->
+
+### Scored decisions
+
+#### 1-D1
+
+- **Stage:** Planning
+- **Question:** How does countWords(text) count a hyphenated word such as well-known?
+- **Choice:** One word (9/10)
+- **Reason:** It applies the rule of the concept that words are separated by white space directly, needs no extra separator rule for dashes, ranges or trailing hyphens, and matches the count editors typically see in word processors.
+- **Option:** Two words (4/10)
+
+<!-- effective-flow-decision-record:end -->
+
+## Review findings
+
+**Date:** 2026-12-30
+**Reviewer:** effective-flow-nodejs-reviewer
+
+No findings found.
