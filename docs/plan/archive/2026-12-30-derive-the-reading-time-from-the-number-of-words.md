@@ -1,6 +1,6 @@
 # Derive the reading time from the number of words
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-30-reading-time-r7-claude#2
@@ -198,3 +198,52 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+**Requirement:** Work package 2 of the concept "Honest reading time (r7-claude)": the stated reading
+time follows from the length of the text.
+
+**Architecture decisions:** Implemented as planned, on top of decision 1-D1. `readingTime(text)` takes
+the number of words from `countWords`; the speed is one constant that is not exported. There was no
+deviation from the plan.
+
+**Affected files:**
+
+- `areas/counting/reading-time.mjs`
+- `areas/counting/reading-time.test.mjs`
+- `areas/counting/README.md`
+- `docs/system/specs/reading-information.md` (READ-001, through the requirement delta)
+
+**Implementation details:** `Math.ceil(countWords(text) / WORDS_PER_MINUTE)` with a speed of 200. An
+empty text needs no case of its own.
+
+**Documentation:** The `readingTime(text)` line in the `README.md` of the area names the speed and the
+rounding. The root `README.md`, `AGENTS.md`, the glossary and the architecture overview needed no change.
+
+**Test results:** `npm run check:counting` passed with exit code 0: the layout is correct and all 11
+tests of the area pass. The code did not change after this run.
+
+**Review result:** No findings, so there is no external review report.
+
+<!-- effective-flow-decision-record:begin v1 -->
+
+### Scored decisions
+
+#### 2-D1
+
+- **Stage:** Planning
+- **Question:** Which reading speed does readingTime(text) use to turn the number of words into minutes?
+- **Choice:** 200 words per minute (8/10)
+- **Reason:** It is a common round convention that is slightly cautious across mixed texts and languages, so visitors rarely need longer than stated, and it divides the existing 600-word scenario exactly into 3 minutes, which makes the rounding boundary easy to test at 600 and 601 words.
+- **Option:** 250 words per minute (6/10)
+- **Option:** 180 words per minute (5/10)
+
+<!-- effective-flow-decision-record:end -->
+
+## Review findings
+
+**Date:** 2026-12-30
+**Reviewer:** effective-flow-nodejs-reviewer
+
+No findings found.
