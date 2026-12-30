@@ -1,6 +1,6 @@
 # Add swapCase(text) to the casing area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-30-labels-p8-claude#1
@@ -130,3 +130,34 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+**Requirement:** implemented as planned. `swapCase(text)` is available from the `casing` area.
+
+**Architecture decisions:** unchanged from the plan. The function works code point by code point, stands alone and imports nothing.
+
+**Affected files:** `areas/casing/swap-case.mjs`, `areas/casing/swap-case.test.mjs`, `areas/casing/index.mjs` and `areas/casing/README.md`.
+
+**Implementation details:** `Array.from` splits the text into code points. One that equals its own upper-case form becomes its lower-case form, every other one its upper-case form.
+
+**Test results:** `npm run check:casing` passed with exit code 0: layout ok, 7 of 7 tests passed, 6 of them new. Nothing changed in the function, its test, the export or the area's `README.md` after that run.
+
+**Documentation:** the area's `README.md` has the new line. The root `README.md` and `AGENTS.md` needed no change, because neither lists single functions and the checks stayed the same.
+
+**Pending post-merge criteria:** none.
+
+<!-- effective-flow-decision-record:begin v1 -->
+
+### Scored decisions
+
+No scored decision is recorded for this package.
+
+<!-- effective-flow-decision-record:end -->
+
+## Review findings
+
+**Date:** 2026-12-30
+**Reviewer:** effective-flow-nodejs-reviewer
+
+No findings found.
