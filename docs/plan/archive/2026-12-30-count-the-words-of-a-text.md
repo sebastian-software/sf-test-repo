@@ -213,6 +213,9 @@ tests of the area pass. The code did not change after this run.
 - **Choice:** One word (9/10)
 - **Reason:** It applies the rule of the concept that words are separated by white space directly, needs no extra separator rule for dashes, ranges or trailing hyphens, and matches the count editors typically see in word processors.
 - **Option:** Two words (4/10)
+- **Changed on 2026-12-30:** Two words
+  - **Before:** One word
+  - **Reason:** The user decided that a hyphenated word counts as two words.
 
 <!-- effective-flow-decision-record:end -->
 
