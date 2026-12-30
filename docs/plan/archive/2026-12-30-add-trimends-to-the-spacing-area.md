@@ -1,6 +1,6 @@
 # Add trimEnds to the spacing area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-30-blocks-p8-codex#1
@@ -95,3 +95,19 @@ The internal review checked the standalone spacing export, project layout and th
 ## Open points
 
 - No open points.
+
+## Build completion
+
+`trimEnds(text)` is exported from the spacing area and documented in its API list. It scans each line for trailing ASCII spaces and tabs, preserving LF and CRLF separators and treating bare CR as content.
+
+The focused test file passed all three tests. The prescribed `npm run check:spacing` gate passed the layout check and all four spacing tests in `sf-test-repo-160b54`.
+
+Independent Node.js review found no issues in the implementation, tests, export, or documentation.
+
+<!-- effective-flow-decision-record:begin v1 -->
+
+### Scored decisions
+
+No scored decision is recorded for this package.
+
+<!-- effective-flow-decision-record:end -->
