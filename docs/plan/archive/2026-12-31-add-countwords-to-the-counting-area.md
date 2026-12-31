@@ -1,6 +1,6 @@
 # Add countWords to the counting area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-31-word-count#1
@@ -191,3 +191,34 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- **Requirement:** The `counting` area has `countWords(text)`, the one rule for the number of words, and READ-002 states that rule.
+- **Architecture decisions:** Implemented as planned. White space (`\s`) is the only separator, so a hyphenated word counts as one word.
+- **Affected files:** `areas/counting/count-words.mjs`, `areas/counting/count-words.test.mjs`, `areas/counting/index.mjs`, `areas/counting/README.md`, `areas/counting/invariants.mjs` and `docs/system/specs/reading-information.md`, exactly the planned ones.
+- **Implementation details:** The function counts the matches of `/\S+/g` and returns `0` without a match. The invariant entry `countWords` holds both planned conditions.
+- **Test results:** `npm run check:counting` passed with exit code 0 on the final state of code and specification: layout, 6 tests and the full sampling check of 2400 seconds. Nothing changed after this run except this plan.
+- **Requirement deltas:** READ-002 is added with the text of the delta. READ-001 is unchanged.
+- **Review result:** No findings, no external review report.
+
+<!-- effective-flow-decision-record:begin v1 -->
+
+### Scored decisions
+
+#### 1-D1
+
+- **Stage:** Planning
+- **Question:** Does countWords count a hyphenated word such as `well-known` as one word or as two?
+- **Choice:** One word (9/10)
+- **Reason:** It is the direct reading of the decided rule that words are separated by white space; its edge over two words is that it adds no second separator and leaves no edge cases for free-standing or repeated hyphens.
+- **Option:** Two words (4/10)
+
+<!-- effective-flow-decision-record:end -->
+
+## Review findings
+
+**Date:** 2026-12-31
+**Reviewer:** nodejs-reviewer
+
+No findings found.

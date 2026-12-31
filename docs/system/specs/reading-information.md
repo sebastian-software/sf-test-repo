@@ -17,3 +17,28 @@ Tests: areas/counting/reading-time.test.mjs
 - THEN the result is 0
 
 Tests: areas/counting/reading-time.test.mjs
+
+## READ-002: The page states the number of words of a text
+
+The page states the number of words of a text. Words are separated by white space only, so a hyphenated word counts as one word. A text without content has 0 words.
+
+### Scenario: Words separated by spaces and line breaks
+
+- WHEN the number of words of a text with `one two` on its first line and `three` on its second line is requested
+- THEN the result is 3
+
+Tests: areas/counting/count-words.test.mjs
+
+### Scenario: Hyphenated word
+
+- WHEN the number of words of the text `well-known` is requested
+- THEN the result is 1
+
+Tests: areas/counting/count-words.test.mjs
+
+### Scenario: Text without words
+
+- WHEN the number of words of an empty text is requested
+- THEN the result is 0
+
+Tests: areas/counting/count-words.test.mjs
