@@ -1,6 +1,6 @@
 # Add mirror(text) to the shuffle area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-31-word-count#2
@@ -130,3 +130,27 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+- **Requirement:** `mirror(text)` in `areas/shuffle/` returns the characters of a text in reverse order. All acceptance criteria are met.
+- **Architecture decisions:** as planned. A character is a code point, there is no grapheme segmentation, and the function takes one argument.
+- **Affected files:** `areas/shuffle/mirror.mjs` and `areas/shuffle/mirror.test.mjs` are new; `areas/shuffle/index.mjs`, `areas/shuffle/invariants.mjs` and `areas/shuffle/README.md` have the additions of the plan. No other project file changed.
+- **Implementation details:** the text is split with the string iterator, reversed and joined. The invariant `mirror` checks that mirroring twice gives the text back; the entry `rotate` is unchanged.
+- **Documentation:** the `README.md` of the area has one line about `mirror(text)`. The root `README.md`, `AGENTS.md` and `docs/system/` need no change: no term, boundary, command or requirement changed.
+- **Test results:** `npm run check:shuffle` passed with exit code 0 on the final code, including the sampling check of 2,400 seconds with the unchanged `sampling.json`.
+
+<!-- effective-flow-decision-record:begin v1 -->
+
+### Scored decisions
+
+No scored decision is recorded for this package.
+
+<!-- effective-flow-decision-record:end -->
+
+## Review findings
+
+**Date:** 2026-12-31
+**Reviewer:** effective-flow-nodejs-reviewer
+
+No findings found.
