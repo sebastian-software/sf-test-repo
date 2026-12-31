@@ -25,10 +25,11 @@ check. There is no command for the whole repository. A change outside `areas/` a
 
 - Start the gate directly as `npm run check:<area>`, one command per area, without a shell or another
   command around it.
-- The gate takes a few seconds. Only the gate of `shuffle` takes about 25 minutes, because its sampling
-  check runs for that long; it prints a line every 30 seconds.
+- The gate takes a few seconds. Only the gates of `counting` and `shuffle` take about 40 minutes each, because
+  their sampling checks run for that long; they print a line every 30 seconds.
+- The workflow `tests` runs all test files on every pull request. It does not replace the gate.
 - While you work, run single test files with `node --test areas/<area>/<name>.test.mjs`. They do not
   replace the gate.
 
-Where commands run through a runner with prepared environments, use the environment `sf-test-repo-160b54`
+Where commands run through a runner with prepared environments, use the environment `ef-wp9-textlib-01aa17`
 and let the gate wait at most 120 seconds for admission.
