@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "concept": "2026-12-31-word-count",
+  "entries": [
+    {
+      "conceptRunId": "cr-20261231T131754Z-a3c18fac",
+      "package": 1,
+      "plan": "2026-12-31-add-countwords-to-the-counting-area.md"
+    }
+  ]
+}
