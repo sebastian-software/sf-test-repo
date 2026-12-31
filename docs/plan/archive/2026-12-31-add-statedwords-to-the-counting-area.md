@@ -1,6 +1,6 @@
 # Add statedWords to the counting area
 
-**Plan status:** Not implemented
+**Plan status:** Implemented
 **Source:** effective-flow plan
 **Recommended workflow:** Feature (`effective-flow build`)
 **Concept package:** 2026-12-31-word-count#3
@@ -177,3 +177,30 @@ Result at that time: Approved
 ## Open points
 
 - No open points.
+
+## Build completion
+
+**Date:** 2026-12-31
+
+- **Requirement:** `statedWords(text)` returns the number of words as the page states it, exact below 1,000 words and rounded down to full hundreds from 1,000 words on.
+- **Architecture decisions:** Implemented as planned. The function rounds the result of `countWords` and builds on 1-D1, by which a hyphenated word counts as one word.
+- **Affected files:** The six files of the table above, no others.
+- **Implementation details:** No deviation from the plan. READ-002 carries the text of the requirement delta, READ-001 is unchanged.
+- **Test results:** `npm run check:counting` passed on the final state of the code with its full sampling check of 2,400 seconds: layout, 10 tests and all invariants. A first start of the gate was cancelled by a server restart after about 30 seconds without a result, so the gate was started once more on the same content.
+- **Documentation:** The area's `README.md` and READ-002 are updated. The root `README.md`, the glossary, the architecture overview and `AGENTS.md` are not affected.
+- **Review result:** No findings, no external review report.
+
+<!-- effective-flow-decision-record:begin v1 -->
+
+### Scored decisions
+
+No scored decision is recorded for this package.
+
+<!-- effective-flow-decision-record:end -->
+
+## Review findings
+
+**Date:** 2026-12-31
+**Reviewer:** nodejs-reviewer
+
+No findings found.
