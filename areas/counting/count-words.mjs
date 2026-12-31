@@ -1,4 +1,4 @@
-// The number of words; only white space separates them, so a hyphenated word counts as one.
+// The number of words; white space and hyphens inside a word separate them, hyphens on their own count as one.
 export function countWords(text) {
-  return text.match(/\S+/g)?.length ?? 0;
+  return text.match(/[^\s-]+|(?<!\S)-+(?!\S)/g)?.length ?? 0;
 }

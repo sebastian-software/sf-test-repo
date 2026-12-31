@@ -213,6 +213,10 @@ Result at that time: Approved
 - **Choice:** One word (9/10)
 - **Reason:** It is the direct reading of the decided rule that words are separated by white space; its edge over two words is that it adds no second separator and leaves no edge cases for free-standing or repeated hyphens.
 - **Option:** Two words (4/10)
+- **Changed on 2026-12-31:** Two words
+  - **Before:** One word
+  - **Reason:** The user decided that a hyphenated word counts as two words.
+  - **Follow-up plan:** [2026-12-31-count-a-hyphenated-word-as-two-words.md](2026-12-31-count-a-hyphenated-word-as-two-words.md)
 
 <!-- effective-flow-decision-record:end -->
 

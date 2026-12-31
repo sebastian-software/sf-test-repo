@@ -5,7 +5,7 @@ export const invariants = {
   countLines: (first) => Number.isInteger(countLines(first)) && countLines(first) >= 0,
   countWords: (first, second) =>
     countWords(`${first} ${second}`) === countWords(first) + countWords(second) &&
-    countWords(first.replaceAll('-', 'a')) === countWords(first),
+    countWords(first.replaceAll(/(?<=[^\s-])-+(?=[^\s-])/g, ' ')) === countWords(first),
   readingTime: (first) => readingTime(first) === (first.trim() === '' ? 0 : 1),
   // A random text is too short to reach 1,000 words, so it is repeated to cover both sides of the limit.
   statedWords: (first, _second, count) => {

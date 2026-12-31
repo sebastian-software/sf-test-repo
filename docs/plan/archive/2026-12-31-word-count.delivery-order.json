@@ -11,6 +11,12 @@
       "conceptRunId": "cr-20261231T131754Z-a3c18fac",
       "package": 3,
       "plan": "2026-12-31-add-statedwords-to-the-counting-area.md"
+    },
+    {
+      "conceptRunId": "cr-20261231T131754Z-a3c18fac",
+      "package": 1,
+      "plan": "2026-12-31-count-a-hyphenated-word-as-two-words.md",
+      "revises": "1-D1"
     }
   ]
 }
